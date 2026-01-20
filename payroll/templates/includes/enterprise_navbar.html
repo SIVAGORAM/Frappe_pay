@@ -1,0 +1,403 @@
+<div class="legacy-header-wrapper" id="enterprise-nav-root">
+	<!-- Level 1: Desk-Like Header (The Blue Bar) -->
+	<div
+		class="header-strip desk-style-header"
+		style="
+			height: 60px;
+			position: fixed;
+			top: 0;
+			left: 0;
+			right: 0;
+			z-index: 1001;
+			padding: 0 15px;
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			background-color: #008ec0;
+		"
+	>
+		<!-- Left: Brand / Company -->
+		<div class="header-left d-flex align-items-center">
+			<div class="app-logo mr-3">
+				<span class="frappe-icon" style="font-weight: 900; color: white; font-size: 18px"
+					>F</span
+				>
+			</div>
+			<span class="company-name font-weight-bold text-white" style="font-size: 16px"
+				>Company Name</span
+			>
+			<i class="fa fa-angle-right mx-2 text-white-50"></i>
+			<span class="module-name-header text-white">Payroll</span>
+		</div>
+
+		<!-- Center: Search Bar -->
+		<div class="header-center flex-grow-1 mx-4 text-center">
+			<div
+				class="navbar-search-wrapper"
+				style="position: relative; max-width: 500px; margin: 0 auto"
+			>
+				<input
+					type="text"
+					class="form-control"
+					placeholder="Search or type a command (Ctrl + G)"
+					style="
+						background: #ffffff;
+						border: none;
+						height: 32px;
+						border-radius: 4px;
+						padding-left: 35px;
+						font-size: 13px;
+						color: #333;
+						box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+					"
+				/>
+				<i
+					class="fa fa-search"
+					style="position: absolute; left: 10px; top: 8px; color: #666; font-size: 14px"
+				></i>
+			</div>
+		</div>
+
+		<!-- Right: Actions & User -->
+		<div class="header-right d-flex align-items-center">
+			<div class="nav-icon mx-3" style="cursor: pointer">
+				<i class="fa fa-bell text-white" style="font-size: 16px"></i>
+			</div>
+			<div
+				class="nav-item-dropdown mx-2 text-white"
+				style="cursor: pointer; font-size: 13px; font-weight: 500"
+			>
+				Help <i class="fa fa-angle-down ml-1"></i>
+			</div>
+			<div
+				class="user-avatar mx-2 ml-3"
+				style="
+					width: 32px;
+					height: 32px;
+					background: #d1ecf1;
+					border-radius: 50%;
+					color: #008ec0;
+					display: flex;
+					align-items: center;
+					justify-content: center;
+					font-weight: bold;
+					font-size: 14px;
+					cursor: pointer;
+				"
+			>
+				A
+			</div>
+		</div>
+	</div>
+
+	<!-- Level 2: Sidebar Navigation -->
+	<div
+		class="sidebar-nav"
+		id="nav-level-1"
+		style="
+			position: fixed;
+			top: 60px;
+			left: 0;
+			bottom: 0;
+			width: 280px;
+			background-color: #008ec0;
+			color: white;
+			overflow-y: auto;
+			z-index: 1000;
+			border-right: 1px solid rgba(255, 255, 255, 0.1);
+			display: block; /* CHANGED FROM FLEX TO BLOCK TO AVOID FLEX BUGS */
+			box-shadow: 2px 0 15px rgba(0, 0, 0, 0.1);
+			padding-top: 10px;
+		"
+	>
+		<!-- Populated by JS -->
+	</div>
+</div>
+
+<style>
+	/* Global Adjustment */
+	body {
+		padding-top: 60px;
+		background-color: #f8fafc;
+	}
+	.setup-content-area,
+	.page-content-wrapper {
+		margin-left: 280px;
+		padding: 30px;
+	}
+
+	/* Force Block Logic */
+	.nav-item-wrapper {
+		width: 100%;
+		display: block !important;
+		position: relative !important;
+		height: auto !important;
+		overflow: visible !important;
+		margin-bottom: 2px;
+	}
+
+	.nav-tab {
+		display: flex !important;
+		justify-content: space-between;
+		align-items: center;
+		padding: 12px 20px;
+		color: rgba(255, 255, 255, 0.95);
+		text-decoration: none;
+		font-size: 14px;
+		font-weight: 500;
+		background-color: transparent !important;
+		border: none !important;
+		border-left: 4px solid transparent !important;
+		position: relative !important;
+		z-index: 1; /* Keep above bg */
+	}
+
+	.nav-tab:hover {
+		background-color: rgba(255, 255, 255, 0.1) !important;
+		color: white;
+		text-decoration: none;
+	}
+
+	.nav-tab.active {
+		background-color: rgba(0, 0, 0, 0.2) !important;
+		color: white;
+		font-weight: 700;
+		border-left-color: white !important;
+	}
+
+	.nav-dropdown {
+		display: block !important;
+		position: relative !important; /* Ensure it takes up space in flow */
+		width: 100%;
+		background-color: rgba(0, 0, 0, 0.15) !important;
+		padding: 5px 0;
+		height: auto !important;
+		opacity: 1 !important;
+		visibility: visible !important;
+	}
+
+	.dropdown-item,
+	.submenu-item {
+		display: block !important;
+		position: relative !important;
+		width: 100%;
+		height: auto !important;
+		padding: 10px 20px 10px 30px;
+		color: rgba(255, 255, 255, 0.9);
+		font-size: 13px;
+		cursor: pointer;
+		background: transparent !important;
+	}
+
+	.submenu-item {
+		padding-left: 45px;
+		font-size: 12px;
+		color: rgba(255, 255, 255, 0.8);
+	}
+
+	.dropdown-item:hover,
+	.submenu-item:hover {
+		background-color: rgba(255, 255, 255, 0.1) !important;
+		color: white;
+	}
+
+	/* Text Safety */
+	.nav-tab span,
+	.dropdown-item span {
+		white-space: nowrap;
+		overflow: hidden;
+		text-overflow: ellipsis;
+	}
+
+	/* Icons */
+	.nav-tab i {
+		font-size: 10px;
+		opacity: 0.7;
+	}
+	.nav-tab.active i {
+		transform: rotate(180deg);
+		opacity: 1;
+	}
+
+	/* Scrollbar */
+	.sidebar-nav::-webkit-scrollbar {
+		width: 4px;
+	}
+	.sidebar-nav::-webkit-scrollbar-thumb {
+		background-color: rgba(255, 255, 255, 0.3);
+		border-radius: 4px;
+	}
+</style>
+
+<script>
+	(function () {
+		const sitemap = {
+			"My Page": {},
+			Company: {
+				default: "Administration",
+				sections: {
+					Administration: [
+						"Company",
+						"Stores",
+						"Branch",
+						"User Role",
+						"Users",
+						"User Permissions",
+						"Preferences", // Typo in original key?
+						"Transaction Prefereces",
+						"Transaction Month Locks",
+						"Email Engine",
+						"Header Footers",
+						"Import",
+						"ExpenseJournals Import",
+						"Reservation Import",
+					],
+					Financial: [],
+					Inventory: [],
+					Sales: [],
+					Payroll: [],
+					Property: [],
+					"Fixed Assets": [],
+					Maintenance: [],
+				},
+			},
+			Customers: { default: "Customer", sections: {} },
+			Suppliers: { default: "Suppliers", sections: {} },
+			Inventory: { default: "Inventory", sections: {} },
+			Maintenance: {},
+			Tasks: {},
+			"HR Admin": {},
+			Payroll: {
+				default: "Setup",
+				sections: {
+					Setup: [
+						"Locations",
+						"Departments",
+						"Designations",
+						"Sick Types",
+						"Leave Types",
+						"Holidays",
+						"Documents",
+						"Emp Types",
+						"Loan Types",
+						"3rd Party Loans",
+						"Notes",
+						"WeekOffs",
+						"Statutory Interest",
+						"Asset List",
+					],
+					"Payroll Item": [],
+					Disciplinary: [],
+				},
+			},
+			Financials: {},
+		};
+
+		const routes = {
+			Company: "/company",
+			Locations: "/setupui",
+		};
+
+		function getInitialState() {
+			const path = window.location.pathname;
+			if (path.includes("/company"))
+				return { module: "Company", section: "Administration", page: "Company" };
+			if (path.includes("/setupui"))
+				return { module: "Payroll", section: "Setup", page: "Locations" };
+			return { module: "Payroll", section: "Setup", page: "Locations" };
+		}
+
+		let state = getInitialState();
+
+		function render() {
+			const nav1 = document.getElementById("nav-level-1");
+			if (!nav1) return;
+			nav1.innerHTML = "";
+
+			Object.keys(sitemap).forEach((mod) => {
+				const wrapper = document.createElement("div");
+				wrapper.className = "nav-item-wrapper";
+
+				// Nav Tab
+				const a = document.createElement("div");
+				a.className = `nav-tab ${state.module === mod ? "active" : ""}`;
+
+				const span = document.createElement("span");
+				span.textContent = mod;
+				a.appendChild(span);
+
+				const hasChildren =
+					sitemap[mod].sections && Object.keys(sitemap[mod].sections).length > 0;
+
+				if (hasChildren) {
+					const icon = document.createElement("i");
+					icon.className = "fa fa-chevron-down";
+					a.appendChild(icon);
+
+					a.style.cursor = "pointer";
+					a.onclick = () => {
+						state.module = state.module === mod ? null : mod;
+						render();
+					};
+				} else {
+					a.style.cursor = "pointer";
+					a.onclick = () => {
+						state.module = mod;
+						render();
+					};
+				}
+
+				wrapper.appendChild(a);
+
+				// Dropdown
+				if (state.module === mod && hasChildren) {
+					const dropdown = document.createElement("div");
+					dropdown.className = "nav-dropdown";
+
+					const sections = Object.keys(sitemap[mod].sections);
+					sections.forEach((sec) => {
+						const item = document.createElement("div");
+						item.className = "dropdown-item";
+
+						const secSpan = document.createElement("span");
+						secSpan.textContent = sec;
+						item.appendChild(secSpan);
+
+						const pages = sitemap[mod].sections[sec] || [];
+						if (pages.length > 0) {
+							const caret = document.createElement("i");
+							caret.className = "fa fa-caret-right";
+							if (state.section === sec) caret.style.transform = "rotate(90deg)";
+							item.appendChild(caret);
+						}
+
+						const isSecOpen = state.section === sec;
+						item.onclick = (e) => {
+							e.stopPropagation();
+							state.section = isSecOpen ? null : sec;
+							render();
+						};
+						dropdown.appendChild(item);
+
+						if (isSecOpen && pages.length > 0) {
+							pages.forEach((p) => {
+								const subItem = document.createElement("div");
+								subItem.className = "submenu-item";
+								subItem.textContent = p;
+								subItem.onclick = (ev) => {
+									ev.stopPropagation();
+									if (routes[p]) window.location.href = routes[p];
+								};
+								dropdown.appendChild(subItem);
+							});
+						}
+					});
+					wrapper.appendChild(dropdown);
+				}
+				nav1.appendChild(wrapper);
+			});
+		}
+
+		document.addEventListener("DOMContentLoaded", render);
+	})();
+</script>

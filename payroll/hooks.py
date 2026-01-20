@@ -25,12 +25,18 @@ app_license = "mit"
 # ------------------
 
 # include js, css files in header of desk.html
-# app_include_css = "/assets/payroll/css/payroll.css"
-# app_include_js = "/assets/payroll/js/payroll.js"
+# include js, css files in header of desk.html
+app_include_css = ["/assets/payroll/css/setup_list.css", "/assets/payroll/css/enterprise_global.css"]
+app_include_js = "/assets/payroll/js/force_search_fix.js"
 
 # include js, css files in header of web template
 # web_include_css = "/assets/payroll/css/payroll.css"
 # web_include_js = "/assets/payroll/js/payroll.js"
+web_include_css = ["/assets/payroll/css/enterprise_global.css", "/assets/payroll/css/enterprise_web_resets.css"]
+
+# include js, css files for setup webview page
+page_js = {"setup": "public/js/setup_webview.js"}
+# web_include_css = "/assets/payroll/css/setup_webview.css"
 
 # include custom scss in every website theme (without file extension ".scss")
 # website_theme_scss = "payroll/public/scss/website"
@@ -44,7 +50,7 @@ app_license = "mit"
 
 # include js in doctype views
 # doctype_js = {"doctype" : "public/js/doctype.js"}
-# doctype_list_js = {"doctype" : "public/js/doctype_list.js"}
+doctype_list_js = {"SetUp" : "public/js/setup_list.js"}
 # doctype_tree_js = {"doctype" : "public/js/doctype_tree.js"}
 # doctype_calendar_js = {"doctype" : "public/js/doctype_calendar.js"}
 
@@ -247,3 +253,10 @@ app_license = "mit"
 # List of apps whose translatable strings should be excluded from this app's translations.
 # ignore_translatable_strings_from = []
 
+# SPA Routing
+website_route_rules = [
+	{"from_route": "/payroll-app", "to_route": "payroll-app"},
+	{"from_route": "/payroll-app/<path:app_path>", "to_route": "payroll-app"},
+    {"from_route": "/dashboard", "to_route": "dashboard"},
+    {"from_route": "/dashboard/<path:app_path>", "to_route": "dashboard"},
+]

@@ -1,0 +1,115 @@
+/* =========================================
+   SETUP UI SPECIFIC STYLES
+   (Global Theme is loaded via enterprise_theme.css)
+   ========================================= */
+
+/* Main wrapper is styled globally by body/html resets */
+
+/* =========================================
+   CONTENT AREA LAYOUT
+   ========================================= */
+.setup-content-area {
+	width: 100%;
+	padding: 10px;
+	height: calc(100vh - 180px); /* Adjust based on new header height? header is approx 130px. Let's keep 180 safe */
+	overflow: hidden;
+}
+
+/* Sidebar (Left) */
+.sidebar-container {
+	border: 1px solid #ccc;
+	height: 100%;
+	display: flex;
+	flex-direction: column;
+}
+
+.sidebar-header-legacy {
+	background-color: #e6ecf0;
+	padding: 5px 10px;
+	border-bottom: 1px solid #ccc;
+}
+
+.header-text {
+	color: #333;
+	font-size: 12px;
+}
+
+.import-link {
+	font-size: 11px;
+	color: #008EC0;
+	text-decoration: underline;
+}
+
+.list-header-row {
+	background-color: #f7f7f7;
+	padding: 4px 10px;
+	border-bottom: 1px solid #eee;
+}
+
+.sidebar-list {
+	overflow-y: auto;
+	flex: 1;
+	background: white;
+}
+
+.sidebar-item {
+	padding: 4px 10px;
+}
+
+.sidebar-item .item-name {
+	color: #008EC0;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.sidebar-item:hover {
+	background-color: #f0f0f0;
+}
+
+.sidebar-item.active {
+	background-color: #d9edf7;
+}
+
+/* Main Form (Right) */
+.main-section {
+	padding-left: 20px;
+}
+
+.form-toolbar {
+	margin-bottom: 20px;
+}
+
+/* .btn-tool styles are moved to global theme */
+
+.legacy-form {
+	max-width: 650px;
+	margin: 0 auto;
+    padding: 20px;
+}
+
+.form-row {
+	display: flex;
+	margin-bottom: 12px;
+	align-items: center;
+}
+
+.col-label {
+	width: 150px;
+	text-align: left;
+	font-weight: 600;
+	font-size: 13px;
+	color: #444; 
+}
+
+.col-colon {
+	width: 20px;
+	text-align: center;
+	font-weight: bold;
+    color: #888;
+}
+
+.col-input {
+	flex: 1;
+}
+
+/* .legacy-input styles are moved to global theme */

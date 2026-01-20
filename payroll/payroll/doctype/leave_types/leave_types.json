@@ -1,0 +1,283 @@
+{
+ "actions": [],
+ "autoname": "autoincrement",
+ "creation": "2026-01-10 13:23:05.751885",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "leave_type",
+  "name1",
+  "description",
+  "column_break_wbml",
+  "color_code",
+  "paid_leave",
+  "applicable_to_section",
+  "gender",
+  "contact_type_section",
+  "specified_time",
+  "unspecified_time",
+  "specified_task",
+  "accrual_section",
+  "auto_monthly_accrual",
+  "leave_cycle_section",
+  "leave_cyclemonth",
+  "first_leave_cycle_start_date",
+  "opening_balance_date",
+  "availexclude_days_section",
+  "sunday",
+  "monday",
+  "tuesday",
+  "wednesday",
+  "thursday",
+  "friday",
+  "saturday",
+  "condition_section",
+  "is_carry_forward",
+  "column_break_kdck",
+  "allows_negative",
+  "finance_section",
+  "leave_advance",
+  "leave_allowance_amount",
+  "column_break_bbon",
+  "leave_allowance"
+ ],
+ "fields": [
+  {
+   "default": "UserDefined",
+   "fieldname": "leave_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Leave Type",
+   "options": "UserDefined",
+   "reqd": 1
+  },
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "fieldname": "color_code",
+   "fieldtype": "Color",
+   "label": "Color Code"
+  },
+  {
+   "default": "Yes",
+   "fieldname": "paid_leave",
+   "fieldtype": "Select",
+   "label": "Paid Leave",
+   "options": "Yes\nNo"
+  },
+  {
+   "fieldname": "applicable_to_section",
+   "fieldtype": "Section Break",
+   "label": "Applicable To"
+  },
+  {
+   "fieldname": "gender",
+   "fieldtype": "Select",
+   "label": "Gender",
+   "options": "Both\nMale\nFemale"
+  },
+  {
+   "fieldname": "column_break_wbml",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "contact_type_section",
+   "fieldtype": "Section Break",
+   "label": "Contact Type"
+  },
+  {
+   "default": "0",
+   "fieldname": "specified_time",
+   "fieldtype": "Check",
+   "label": "Specified TIme"
+  },
+  {
+   "default": "0",
+   "fieldname": "unspecified_time",
+   "fieldtype": "Check",
+   "label": "UnSpecified TIme"
+  },
+  {
+   "default": "0",
+   "fieldname": "specified_task",
+   "fieldtype": "Check",
+   "label": "Specified Task"
+  },
+  {
+   "fieldname": "accrual_section",
+   "fieldtype": "Section Break",
+   "label": "Accrual"
+  },
+  {
+   "default": "No",
+   "fieldname": "auto_monthly_accrual",
+   "fieldtype": "Select",
+   "label": "Auto Monthly Accrual",
+   "options": "Yes\nNo"
+  },
+  {
+   "fieldname": "leave_cycle_section",
+   "fieldtype": "Section Break",
+   "label": "Leave Cycle"
+  },
+  {
+   "fieldname": "leave_cyclemonth",
+   "fieldtype": "Select",
+   "label": "Leave Cycle(Month)",
+   "options": "12\n24\n36"
+  },
+  {
+   "fieldname": "first_leave_cycle_start_date",
+   "fieldtype": "Select",
+   "label": "First Leave Cycle Start Date",
+   "options": "DOJ or Next Date Of Previous LC's End Date\nDate Of Join"
+  },
+  {
+   "default": "Today",
+   "fieldname": "opening_balance_date",
+   "fieldtype": "Date",
+   "label": "Opening Balance Date"
+  },
+  {
+   "fieldname": "availexclude_days_section",
+   "fieldtype": "Section Break",
+   "label": "Avail(Exclude Days)"
+  },
+  {
+   "default": "0",
+   "fieldname": "sunday",
+   "fieldtype": "Check",
+   "label": "Sunday"
+  },
+  {
+   "default": "0",
+   "fieldname": "monday",
+   "fieldtype": "Check",
+   "label": "Monday"
+  },
+  {
+   "default": "0",
+   "fieldname": "tuesday",
+   "fieldtype": "Check",
+   "label": "Tuesday"
+  },
+  {
+   "default": "0",
+   "fieldname": "wednesday",
+   "fieldtype": "Check",
+   "label": "Wednesday"
+  },
+  {
+   "default": "0",
+   "fieldname": "thursday",
+   "fieldtype": "Check",
+   "label": "Thursday"
+  },
+  {
+   "default": "0",
+   "fieldname": "friday",
+   "fieldtype": "Check",
+   "label": "Friday"
+  },
+  {
+   "default": "0",
+   "fieldname": "saturday",
+   "fieldtype": "Check",
+   "label": "Saturday"
+  },
+  {
+   "fieldname": "condition_section",
+   "fieldtype": "Section Break",
+   "label": "Condition"
+  },
+  {
+   "default": "No",
+   "fieldname": "is_carry_forward",
+   "fieldtype": "Select",
+   "label": "Is Carry Forward",
+   "options": "Yes\nNo"
+  },
+  {
+   "default": "No",
+   "fieldname": "allows_negative",
+   "fieldtype": "Select",
+   "label": "Allows Negative",
+   "options": "Yes\nNo"
+  },
+  {
+   "fieldname": "finance_section",
+   "fieldtype": "Section Break",
+   "label": "Finance"
+  },
+  {
+   "default": "No",
+   "fieldname": "leave_advance",
+   "fieldtype": "Select",
+   "label": "Leave Advance",
+   "options": "Yes\nNo"
+  },
+  {
+   "default": "40000",
+   "fieldname": "leave_allowance_amount",
+   "fieldtype": "Data",
+   "label": "Leave Allowance Amount"
+  },
+  {
+   "fieldname": "column_break_bbon",
+   "fieldtype": "Column Break"
+  },
+  {
+   "default": "Yes",
+   "fieldname": "leave_allowance",
+   "fieldtype": "Select",
+   "label": "Leave Allowance",
+   "options": "Yes\nNo"
+  },
+  {
+   "fieldname": "column_break_kdck",
+   "fieldtype": "Column Break"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-12 12:37:02.138316",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "Leave Types",
+ "naming_rule": "Autoincrement",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "show_title_field_in_link": 1,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": [],
+ "title_field": "name1"
+}

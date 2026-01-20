@@ -1,0 +1,252 @@
+{% extends "templates/web.html" %} {% block navbar %}{% endblock %} {% block header %}{% endblock
+%} {% block banner %}{% endblock %} {% block breadcrumbs %}{% endblock %} {% block footer %}{%
+endblock %} {% block title %}{{ _("SetUp Management") }}{% endblock %} {% block page_content %}
+
+<div class="setup-wrapper">
+	<!-- Enterprise Navigation -->
+	{% include "payroll/templates/includes/enterprise_navbar.html" %}
+
+	<!-- Content Area -->
+	<div class="setup-content-area" style="margin-top: 5px">
+		<div class="container-fluid">
+			<div class="row no-gutters">
+				<!-- Left Side: Sidebar List Section -->
+				<div class="col-lg-3 col-md-4 sidebar-section pl-0 pr-0">
+					<div class="sidebar-container">
+						<!-- Header Row -->
+						<div
+							class="sidebar-header-legacy d-flex justify-content-between align-items-center"
+						>
+							<div class="header-left">
+								<span class="header-text font-weight-bold"
+									>Location ({{ setup_records|length }})</span
+								>
+							</div>
+							<div class="header-right">
+								<a
+									href="/setupui/list"
+									class="import-link text-primary font-weight-bold"
+									style="font-size: 11px"
+								>
+									<i class="fa fa-list"></i> {{ _("View All") }}
+								</a>
+								<span class="text-muted mx-1">|</span>
+								<a href="#" class="import-link">{{ _("Import") }}</a>
+							</div>
+						</div>
+
+						<!-- List Header Row (Name) -->
+						<div class="list-header-row">
+							<span
+								class="font-weight-bold ml-2"
+								style="font-size: 11px; color: #008ec0"
+								>Name</span
+							>
+						</div>
+
+						<!-- List Items -->
+						<div class="sidebar-list" id="setup-list">
+							{% if setup_records %} {% for record in setup_records %}
+							<div class="sidebar-item" data-name="{{ record.name }}">
+								<div class="item-name">{{ record.name1 or _("Untitled") }}</div>
+							</div>
+							{% endfor %} {% else %}
+							<div class="text-center text-muted p-2" style="font-size: 12px">
+								{{ _("No data") }}
+							</div>
+							{% endif %}
+						</div>
+					</div>
+				</div>
+
+				<!-- Right Side: Main Form Section -->
+				<div class="col-lg-9 col-md-8 main-section text-center">
+					<div
+						class="form-container-legacy text-left d-inline-block"
+						style="width: 100%; max-width: 700px"
+					>
+						<!-- Toolbar Icons (Centered above form) -->
+						<div class="form-toolbar text-center mb-3 mt-3">
+							<button type="button" class="btn btn-tool btn-new" id="btn-new-setup">
+								<i class="fa fa-plus text-success"></i> {{ _("New") }}
+							</button>
+							<button type="button" class="btn btn-tool btn-save" id="btn-save">
+								<i class="fa fa-save text-primary"></i> {{ _("Save") }}
+							</button>
+							<button type="button" class="btn btn-tool btn-cancel" id="btn-cancel">
+								<i class="fa fa-times text-danger"></i> {{ _("Cancel") }}
+							</button>
+							<button
+								type="button"
+								class="btn btn-tool btn-delete"
+								id="btn-delete"
+								disabled
+							>
+								<i class="fa fa-trash text-danger"></i> {{ _("Delete") }}
+							</button>
+							<button type="button" class="btn btn-tool btn-export" title="Export">
+								<i class="fa fa-file-excel-o text-success"></i> {{ _("Export") }}
+							</button>
+						</div>
+
+						<!-- Legacy Form Grid [Label] [:] [Input] -->
+						<form id="setup-form" class="legacy-form">
+							<input type="hidden" id="record-name" name="name" />
+							<!-- Hidden field to store parent location/group context if needed -->
+							<input type="hidden" id="locations" name="locations" />
+
+							<!-- Row: Name -->
+							<div class="form-row legacy-row">
+								<div class="col-label">
+									<label for="name1">{{ _("Name") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<input
+										type="text"
+										class="legacy-input"
+										id="name1"
+										name="name1"
+										required
+									/>
+								</div>
+							</div>
+
+							<!-- Row: Description -->
+							<div class="form-row legacy-row">
+								<div class="col-label">
+									<label for="description">{{ _("Description") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<input
+										type="text"
+										class="legacy-input"
+										id="description"
+										name="description"
+									/>
+								</div>
+							</div>
+
+							<!-- Row: Active -->
+							<div class="form-row legacy-row">
+								<div class="col-label">
+									<label for="active_">{{ _("Active?") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<select class="legacy-input" id="active_" name="active_">
+										<option value="Yes">{{ _("Yes") }}</option>
+										<option value="No">{{ _("No") }}</option>
+									</select>
+								</div>
+							</div>
+
+							<!-- Row: Process Type -->
+							<div class="form-row legacy-row">
+								<div class="col-label">
+									<label for="process_type">{{ _("Process Type") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<select
+										class="legacy-input"
+										id="process_type"
+										name="process_type"
+									>
+										<option value="Auto">{{ _("Auto") }}</option>
+										<option value="Biometric">{{ _("Biometric") }}</option>
+									</select>
+								</div>
+							</div>
+
+							<!-- Row: T1 Code -->
+							<div class="form-row legacy-row">
+								<div class="col-label">
+									<label for="t1_code">{{ _("T1 Code") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<input
+										type="text"
+										class="legacy-input"
+										id="t1_code"
+										name="t1_code"
+									/>
+								</div>
+							</div>
+
+							<!-- Row: Cost Category -->
+							<div class="form-row legacy-row">
+								<div class="col-label">
+									<label for="cost_category">{{ _("Cost Category") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<input
+										type="text"
+										class="legacy-input"
+										id="cost_category"
+										name="cost_category"
+									/>
+								</div>
+							</div>
+
+							<!-- Row: Cost Center -->
+							<div class="form-row legacy-row">
+								<div class="col-label">
+									<label for="cost_center">{{ _("Cost Center") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<input
+										type="text"
+										class="legacy-input"
+										id="cost_center"
+										name="cost_center"
+									/>
+								</div>
+							</div>
+
+							<!-- Row: Group -->
+							<div class="form-row legacy-row position-relative">
+								<div class="col-label">
+									<label for="group">{{ _("Group") }}</label>
+								</div>
+								<div class="col-colon">:</div>
+								<div class="col-input">
+									<input
+										type="text"
+										class="legacy-input"
+										id="group"
+										name="group"
+										autocomplete="off"
+										placeholder="{{ _('Search Here') }}"
+									/>
+									<div
+										id="group-suggestions"
+										class="suggestions-dropdown"
+										style="display: none"
+									></div>
+								</div>
+							</div>
+
+							<!-- Hidden Save Button (Triggered via toolbar if needed, or we hijack the new button) -->
+							<button
+								type="submit"
+								id="hidden-submit"
+								style="display: none"
+							></button>
+						</form>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+
+	<script>
+		// Expose existing groups to JS
+		window.existingGroups = {{ existing_groups | tojson | default("[]") }};
+	</script>
+</div>
+{% endblock %}

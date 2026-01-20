@@ -1,0 +1,38 @@
+/* =========================================
+   ENTERPRISE WEB RESETS (Web Pages Only)
+   ========================================= */
+
+/* Body Reset for Full Screen Web Apps */
+body, html {
+    background-color: #fff;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow-x: hidden;
+    height: 100%;
+}
+
+/* Force full width overrides */
+.container, .container-fluid {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+/* Hide Frappe Standard Elements Aggressively */
+.page-breadcrumbs, .page-head, header.navbar, footer, .web-footer, .navbar-placeholder, .page-header {
+    display: none !important;
+    height: 0 !important;
+    visibility: hidden !important;
+}
+
+/* Remove wrapper spacing */
+.web-page-wrapper, .offcanvas-inner, .page-container {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+.web-page-header {
+    margin-bottom: 0 !important;
+    border-bottom: none !important;
+}

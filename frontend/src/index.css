@@ -1,0 +1,119 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  body {
+    @apply font-sans bg-gray-50 text-gray-800 antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold text-gray-900;
+  }
+  h1 { @apply text-2xl; }
+  h2 { @apply text-xl; }
+  h3 { @apply text-lg; }
+}
+
+@layer components {
+  /* Buttons */
+  .btn {
+    @apply inline-flex items-center justify-center px-3 py-1 text-xs font-medium rounded border transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-offset-1 shadow-sm;
+  }
+  .btn-sm {
+    @apply px-2 py-1 text-xs;
+  }
+  .btn-md {
+    @apply px-3 py-1.5 text-sm;
+  }
+  
+  /* Match SetupForm Button Styles */
+  .btn-default {
+    @apply bg-white border-gray-300 text-gray-800 hover:bg-gray-50 focus:ring-gray-300;
+  }
+  .btn-primary {
+    @apply bg-primary text-white border-transparent hover:bg-primary-dark focus:ring-primary;
+  }
+  .btn-secondary {
+    @apply bg-white border-gray-300 text-gray-800 hover:bg-gray-50 focus:ring-gray-300;
+  }
+  /* Specific toolbar buttons often use icons with specific colors but white background */
+  .btn-toolbar {
+    @apply bg-white border-gray-300 text-gray-800 hover:bg-[#f9f9f9] rounded px-3 py-1 text-[12px] shadow-sm flex items-center gap-1;
+  }
+
+  /* Form Elements - Exact Match to SetupForm */
+  .form-group {
+    @apply flex items-center mb-3;
+  }
+  .form-label {
+    @apply w-[150px] text-left text-[13px] font-semibold text-[#444];
+  }
+  .form-separator {
+    @apply w-[20px] text-center font-bold text-[#888];
+  }
+  .form-control-container {
+    @apply flex-1;
+  }
+  
+  .input-field {
+    @apply block w-full h-[30px] border border-[#ccc] rounded px-2 text-[13px] 
+    focus:border-[#66afe9] focus:outline-none focus:shadow-[0_0_8px_rgba(102,175,233,0.6)]
+    disabled:bg-gray-100 disabled:text-gray-500;
+  }
+
+  /* Cards & Containers */
+  .card {
+     @apply bg-white rounded shadow-sm border border-gray-200 overflow-hidden;
+  }
+  .card-header {
+    @apply px-4 py-2 bg-[#f7f7f7] border-b border-[#eee] text-[12px] font-bold text-[#008ec0];
+  }
+  .card-body {
+    @apply p-4;
+  }
+
+  /* Sidebar Components */
+  .sidebar {
+    @apply w-[300px] flex flex-col h-full border-r border-sidebar-border bg-white;
+  }
+  .sidebar-header {
+    @apply flex justify-between items-center px-[10px] py-[5px] bg-sidebar-header border-b border-sidebar-border h-[30px] text-[12px] font-bold text-gray-800;
+  }
+  .sidebar-action {
+    @apply text-primary hover:underline flex items-center gap-1 text-[11px] font-bold cursor-pointer bg-transparent border-none p-0;
+  }
+  .sidebar-list-header {
+    @apply bg-sidebar-subHeader px-[10px] py-[4px] border-b border-gray-100 text-[11px] font-bold text-primary;
+  }
+  .sidebar-item {
+    @apply px-[10px] py-[4px] cursor-pointer text-[12px] text-primary hover:bg-sidebar-hover transition-colors;
+  }
+  .sidebar-item.active {
+    @apply bg-sidebar-active;
+  }
+
+  /* dataTables / Lists */
+  .table-container {
+    @apply border border-gray-200 rounded shadow-sm overflow-hidden bg-white;
+  }
+  .table {
+    @apply min-w-full divide-y divide-gray-200 text-xs;
+  }
+  .table-thead {
+    @apply bg-gray-50;
+  }
+  .table-th {
+    @apply px-6 py-3 text-left font-medium text-gray-500 uppercase tracking-wider;
+  }
+  .table-row {
+    @apply bg-white hover:bg-gray-50 transition-colors cursor-pointer;
+  }
+  .table-td {
+    @apply px-6 py-4 whitespace-nowrap text-gray-700;
+  }
+  .table-td-link {
+    @apply px-6 py-4 whitespace-nowrap font-medium text-primary cursor-pointer hover:underline;
+  }
+}

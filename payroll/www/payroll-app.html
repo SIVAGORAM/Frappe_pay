@@ -1,0 +1,19 @@
+{% extends "templates/web.html" %} {% block navbar %}{% endblock %} {% block header %}{% endblock
+%} {% block banner %}{% endblock %} {% block breadcrumbs %}{% endblock %} {% block footer %}{%
+endblock %} {% block head_include %}
+<link
+	rel="stylesheet"
+	href="/assets/payroll/frontend/assets/main.css?v={{ frappe.utils.now() }}"
+/>
+{% endblock %} {% block page_content %}
+<div id="react-root" style="min-height: 100vh"></div>
+{% endblock %} {% block script %}
+<script
+	type="module"
+	src="/assets/payroll/frontend/assets/main.js?v={{ frappe.utils.now() }}"
+></script>
+<script>
+	// Ensure CSRF for external libs if needed, though frappe.call handles it
+	window.csrf_token = "{{ frappe.session.csrf_token }}";
+</script>
+{% endblock %}

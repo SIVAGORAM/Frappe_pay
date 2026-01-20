@@ -1,0 +1,77 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-12 15:40:15.458428",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "year",
+  "payroll_type",
+  "paye_refliefmonthly",
+  "paye_with_holding_for_non_residents",
+  "section_break_wmaq",
+  "table_fomh"
+ ],
+ "fields": [
+  {
+   "fieldname": "year",
+   "fieldtype": "Int",
+   "label": "Year"
+  },
+  {
+   "default": "Monthly",
+   "fieldname": "payroll_type",
+   "fieldtype": "Select",
+   "label": "Payroll Type",
+   "options": "Monthly"
+  },
+  {
+   "default": "0.00",
+   "fieldname": "paye_refliefmonthly",
+   "fieldtype": "Float",
+   "label": "PAYE Reflief(Monthly)"
+  },
+  {
+   "default": "20.0 %on Taxable Salary",
+   "fieldname": "paye_with_holding_for_non_residents",
+   "fieldtype": "Data",
+   "label": "PAYE With Holding for Non Residents"
+  },
+  {
+   "fieldname": "section_break_wmaq",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "table_fomh",
+   "fieldtype": "Table",
+   "options": "Paye Slabs Item"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-12 15:43:35.430403",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "Paye Slabs",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

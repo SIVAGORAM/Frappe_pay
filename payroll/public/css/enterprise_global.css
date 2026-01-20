@@ -1,0 +1,509 @@
+/* =========================================
+   ENTERPRISE COMMON THEME (Desk & Web)
+   ========================================= */
+
+/* Global Font */
+body, html, .frappe-card, .form-control, .btn {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif !important;
+    font-size: 13px;
+}
+
+/* =========================================
+   HEADER & NAVIGATION
+   ========================================= */
+.legacy-header-wrapper {
+	width: 100%;
+}
+
+/* Level 1: Company & User (#008EC0) */
+.header-strip {
+	background-color: #008EC0;
+	height: 35px;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 0 15px;
+	color: white;
+}
+
+.company-name {
+	font-weight: bold;
+	font-size: 14px;
+}
+
+.user-name {
+	font-size: 13px;
+}
+
+/* Level 2: Main Navigation (#0077B5) */
+.main-nav-strip {
+	background-color: #0077B5;
+	height: 30px;
+	display: flex;
+	align-items: center;
+	padding: 0 5px;
+}
+
+.nav-item-wrapper {
+	height: 30px;
+	display: flex;
+	align-items: center;
+}
+
+.nav-tab {
+	color: white;
+	text-decoration: none;
+	padding: 0 15px;
+	font-size: 12px;
+	font-weight: bold;
+	border-right: 1px solid rgba(255, 255, 255, 0.3);
+	line-height: 30px;
+	cursor: pointer;
+	white-space: nowrap;
+}
+
+.nav-tab:last-child {
+	border-right: none;
+}
+
+.nav-tab:hover,
+.nav-tab.active {
+	background-color: #005a8e;
+	text-decoration: none;
+	color: white;
+}
+
+/* Navigation Dropdowns */
+.nav-dropdown {
+	position: absolute;
+	top: 30px;
+	left: 0;
+	min-width: 250px;
+	background-color: white;
+	border: 1px solid #ccc;
+	box-shadow: 0 4px 6px rgba(0, 0, 0, 0.15);
+	z-index: 2000;
+}
+
+.dropdown-item {
+	padding: 8px 15px;
+	font-size: 13px;
+	font-weight: bold;
+	color: #333;
+	border-bottom: 1px solid #f0f0f0;
+	cursor: pointer;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.dropdown-item:last-child {
+	border-bottom: none;
+}
+
+.dropdown-item:hover {
+	background-color: #f0f0f0;
+	color: #008EC0;
+}
+
+/* Section Container & Flyouts */
+.section-container {
+	position: relative;
+}
+
+.dropdown-submenu {
+	position: absolute;
+	left: 100%;
+	top: 0;
+	width: 250px;
+	background-color: white;
+	border: 1px solid #ccc;
+	box-shadow: 2px 2px 5px rgba(0, 0, 0, 0.1);
+	z-index: 2001;
+}
+
+.submenu-item {
+	padding: 8px 15px;
+	font-size: 12px;
+	color: #333;
+	background-color: white;
+	cursor: pointer;
+	border-bottom: 1px solid #eee;
+}
+
+.submenu-item:last-child {
+	border-bottom: none;
+}
+
+.submenu-item:hover {
+	background-color: #008EC0;
+	color: white;
+}
+
+/* Level 3: Context Strip (#f0f0f0) */
+.context-strip {
+	background-color: #f0f0f0;
+	padding: 5px 15px;
+	border-bottom: 1px solid #ccc;
+}
+
+.breadcrumbs {
+	color: #008EC0;
+	font-size: 11px;
+	margin-bottom: 2px;
+}
+
+.page-title {
+	color: #666;
+	font-size: 24px;
+	font-weight: bold;
+	margin: 0;
+}
+
+/* Level 4: Module Tabs */
+.module-tabs-strip {
+	background-color: #fff;
+	padding: 5px 5px 0 5px;
+	border-bottom: 1px solid #008EC0;
+}
+
+.tab-row {
+	display: flex;
+	margin-bottom: 2px;
+}
+
+.module-tab {
+	background-color: #008EC0;
+	color: white;
+	padding: 4px 15px;
+	margin-right: 2px;
+	font-size: 12px;
+	font-weight: bold;
+	text-decoration: none;
+	border-top-left-radius: 4px;
+	border-top-right-radius: 4px;
+}
+
+.module-tab:hover {
+	background-color: #0077B5;
+	color: white;
+	text-decoration: none;
+}
+
+.module-tab.active {
+	background-color: white;
+	color: #008EC0;
+	border: 1px solid #008EC0;
+	border-bottom: 1px solid white;
+	margin-bottom: -1px;
+	position: relative;
+	z-index: 10;
+}
+
+.tab-spacer {
+	flex-grow: 1;
+	border-bottom: 1px solid #008EC0;
+}
+
+/* =========================================
+   COMMON UI ELEMENTS (Buttons, Inputs)
+   ========================================= */
+
+/* Action Buttons */
+.btn-tool {
+	background: #fff;
+	border: 1px solid #ccc;
+	padding: 6px 12px;
+	margin: 0 4px;
+	border-radius: 3px;
+    font-size: 12px;
+    font-weight: bold;
+    color: #333;
+	cursor: pointer;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+    transition: all 0.2s;
+}
+
+.btn-tool:hover {
+	background: #e6ecf0;
+    border-color: #008EC0;
+    color: #008EC0;
+}
+
+.btn-tool:disabled {
+    background: #f9f9f9;
+    color: #ccc;
+    border-color: #eee;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+/* Standardized Modern Inputs */
+.legacy-input {
+	width: 100%;
+	border: 1px solid #d1d5db;
+	padding: 4px 8px;
+	font-size: 13px;
+	height: 30px;
+	box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+    color: #333;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.legacy-input:focus {
+	border-color: #008EC0;
+	outline: 0;
+    box-shadow: 0 0 0 2px rgba(0, 142, 192, 0.2);
+}
+
+select.legacy-input {
+	padding: 0 5px;
+}
+
+/* Autocomplete/Dropdowns */
+.suggestions-dropdown {
+	position: absolute;
+	background: white;
+	border: 1px solid #ccc;
+	width: 100%;
+	z-index: 1000;
+}
+
+.suggestion-item {
+	padding: 3px 5px;
+	font-size: 12px;
+	cursor: pointer;
+}
+
+.suggestion-item:hover {
+	background-color: #008EC0;
+	color: white;
+}
+
+/* =========================================
+   GENERIC ELEMENT DEFAULTS (Automatic Theme)
+   ========================================= */
+
+/* Apply Legacy Input Style to all standard inputs by default */
+input[type="text"],
+input[type="password"],
+input[type="email"],
+input[type="number"],
+input[type="search"],
+select,
+textarea,
+.form-control { /* Targeted override for Frappe Desk */
+    border: 1px solid #d1d5db;
+    padding: 4px 8px;
+    font-size: 13px;
+    min-height: 30px; /* Min height for desk compatibility */
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.05);
+    border-radius: 3px;
+    color: #333;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+    background-color: #fff;
+}
+
+input:focus,
+select:focus,
+textarea:focus,
+.form-control:focus {
+    border-color: #008EC0;
+    outline: 0;
+    box-shadow: 0 0 0 2px rgba(0, 142, 192, 0.2);
+}
+
+/* Button Overrides for Desk */
+.btn-primary {
+    background-color: #008EC0 !important;
+    border-color: #0077B5 !important;
+}
+
+/* Desk Sidebar/Header Highlights */
+.sidebar-section .sidebar-item.selected,
+.desk-sidebar .sidebar-item.selected {
+    color: #008EC0 !important;
+}
+
+a {
+    color: #008EC0;
+}
+
+/* =========================================
+   FRAPPE DESK OVERRIDES (Aggressive)
+   ========================================= */
+
+/* 1. Header / Navbar (Force Blue Theme) */
+header.navbar {
+    background-color: #008EC0 !important;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.2) !important;
+    border-bottom: none !important;
+    height: 60px !important;
+}
+
+/* Navbar Text & Links */
+header.navbar .navbar-brand,
+header.navbar .nav-link, 
+header.navbar .navbar-text, 
+header.navbar .item-anchor {
+    color: white !important;
+    font-weight: 500;
+}
+
+/* Navbar Icons (SVG) */
+header.navbar .icon use {
+    fill: white !important;
+    stroke: white !important;
+}
+header.navbar .es-icon {
+    fill: white !important;
+}
+
+/* Global Search Bar (Fix White-on-White) - STATIC ROBUST FIX */
+header.navbar .search-bar {
+    background-color: #ffffff !important; /* Always White */
+    border: 1px solid transparent !important;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.1) !important;
+}
+
+/* NUCLEAR TEXT VISIBILITY FIX - BROADEST SCOPE */
+#navbar-search,
+.navbar .search-bar input,
+.navbar input[type="text"],
+header .search-bar input {
+    color: #000000 !important;
+    background-color: #ffffff !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #000000 !important;
+    font-weight: 500 !important;
+    text-shadow: none !important;
+    height: 100% !important;
+}
+
+#navbar-search::placeholder,
+.navbar .search-bar input::placeholder {
+    color: #555555 !important;
+    opacity: 1 !important;
+    -webkit-text-fill-color: #555555 !important;
+}
+
+/* Ensure focus state maintains the same robust visibility */
+#navbar-search:focus,
+.navbar .search-bar input:focus,
+.navbar .search-bar input:active {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+    -webkit-text-fill-color: #000000 !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+/* Force Icons Dark */
+header.navbar .search-bar .icon use,
+header.navbar .search-bar svg {
+    stroke: #333333 !important;
+    fill: #333333 !important;
+    color: #333333 !important;
+}
+
+/* 2. Sidebar (Match Context Strip Look) */
+.layout-side-section, .desk-sidebar {
+    background-color: #fafafa !important;
+    border-right: 1px solid #e0e0e0 !important;
+}
+/* ... (Rest needs to be preserved or this block just targets specific lines) ... */
+/* NOTE: The above replacement chunks are targeted. Since I am editing a specific problematic section, I will target that block. */
+
+/* Fix Dropdown Visibility (Ensure dark text on white bg) */
+.dropdown-menu, .dropdown-item {
+    background-color: white !important;
+    color: #333 !important;
+}
+.dropdown-item:hover {
+    background-color: #f0f0f0 !important;
+    color: #008EC0 !important;
+}
+
+/* 7. Desk Header Specifics (Newer Versions) */
+.main-menu {
+    background-color: #008EC0 !important;
+}
+
+/* Fix Autocomplete/Awesomebar dropdown results */
+.awesomplete ul {
+    background-color: white !important;
+}
+.awesomplete li {
+    background-color: white !important;
+    color: #333 !important;
+}
+.awesomplete li:hover, .awesomplete li[aria-selected="true"] {
+    background-color: #008EC0 !important;
+    color: white !important;
+}
+.layout-side-section, .desk-sidebar {
+    background-color: #fafafa !important;
+    border-right: 1px solid #e0e0e0 !important;
+}
+
+.sidebar-item-anchor {
+    color: #333 !important;
+    font-size: 13px !important;
+}
+
+.sidebar-item-anchor:hover,
+.sidebar-item-anchor.active {
+    background-color: #e6ecf0 !important; /* Light Blue Hover */
+    color: #008EC0 !important;
+}
+.sidebar-item-icon use {
+    fill: #666;
+}
+.sidebar-item-anchor.active .sidebar-item-icon use {
+    fill: #008EC0;
+}
+
+/* 3. Page Head / Title Area */
+.page-head {
+    border-bottom: 1px solid #ddd !important;
+    padding-bottom: 10px !important;
+}
+.title-text {
+    color: #444 !important;
+    font-weight: bold !important;
+}
+
+/* 4. Primary Buttons (Frappe Standard) */
+.btn-primary {
+    background-color: #008EC0 !important;
+    border-color: #0077B5 !important;
+    box-shadow: none !important;
+}
+/* 5. Frappe CSS Variable Overrides (Modern Desk) */
+:root {
+    --primary: #008EC0 !important;
+    --blue-500: #008EC0 !important;
+    --navbar-bg: #008EC0 !important;
+    --navbar-color: #ffffff !important;
+}
+
+/* 6. Standard Bootstrap/Frappe Navbar Classes */
+.navbar-light {
+    background-color: #008EC0 !important;
+}
+
+.navbar-light .navbar-nav .nav-link {
+    color: rgba(255,255,255,0.9) !important;
+}
+
+.navbar-light .navbar-brand {
+    color: white !important;
+}
+
+/* 7. Desk Header Specifics (Newer Versions) */
+.main-menu {
+    background-color: #008EC0 !important;
+}
+
+

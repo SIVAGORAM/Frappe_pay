@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>Dashboard</title>
+		<script>
+			window.csrf_token = "{{ frappe.session.csrf_token }}";
+			window.frappe = {
+			    csrf_token: "{{ frappe.session.csrf_token }}",
+			    boot: {{ boot | json }}
+			};
+		</script>
+		<link
+			rel="stylesheet"
+			href="/assets/payroll/dashboard/assets/index.css?v={{ frappe.utils.now() }}"
+		/>
+	</head>
+	<body>
+		<div id="app">
+			<div
+				style="
+					display: flex;
+					justify-content: center;
+					align-items: center;
+					height: 100vh;
+					color: gray;
+				"
+			>
+				System Initializing... (Static)
+			</div>
+		</div>
+		<script
+			type="module"
+			src="/assets/payroll/dashboard/assets/index.js?v={{ frappe.utils.now() }}"
+		></script>
+	</body>
+</html>

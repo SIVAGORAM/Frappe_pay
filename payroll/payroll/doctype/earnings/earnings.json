@@ -1,0 +1,109 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "creation": "2026-01-10 15:44:07.894767",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "section_break_baji",
+  "name1",
+  "description",
+  "bik",
+  "pay_by_unit",
+  "taxable",
+  "is_fixed_earnings",
+  "sdl",
+  "active"
+ ],
+ "fields": [
+  {
+   "fieldname": "section_break_baji",
+   "fieldtype": "Section Break"
+  },
+  {
+   "fieldname": "name1",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Name",
+   "reqd": 1
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Description",
+   "reqd": 1
+  },
+  {
+   "default": "No",
+   "fieldname": "bik",
+   "fieldtype": "Select",
+   "label": "BIK?",
+   "options": "Yes\nNo"
+  },
+  {
+   "default": "No",
+   "fieldname": "pay_by_unit",
+   "fieldtype": "Select",
+   "label": "Pay By Unit",
+   "options": "Yes\nNo"
+  },
+  {
+   "default": "Yes",
+   "fieldname": "taxable",
+   "fieldtype": "Select",
+   "label": "Taxable?",
+   "options": "Yes\nNo"
+  },
+  {
+   "fieldname": "is_fixed_earnings",
+   "fieldtype": "Select",
+   "label": "Is Fixed Earnings?",
+   "options": "No\nYes"
+  },
+  {
+   "default": "Housing Allowance",
+   "fieldname": "sdl",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "SDL",
+   "options": "Gratuity\nSubsistence Allowance\nTraveling Allowance\nEntertainment Allowance\nHousing Allowance\nLeave Pay\nSick Pay\npayment in Lieu of Leave\nFees\nCommission\nBonus",
+   "reqd": 1
+  },
+  {
+   "default": "Yes",
+   "description": "NOTE: Minimum and maximum earnings limits has to be configure in paybands.",
+   "fieldname": "active",
+   "fieldtype": "Select",
+   "label": "Active?",
+   "options": "Yes\nNo"
+  }
+ ],
+ "grid_page_length": 50,
+ "index_web_pages_for_search": 1,
+ "links": [],
+ "modified": "2026-01-10 15:53:33.524381",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "Earnings",
+ "owner": "Administrator",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "email": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  }
+ ],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}

@@ -1,0 +1,116 @@
+{
+ "actions": [],
+ "allow_rename": 1,
+ "autoname": "prompt",
+ "creation": "2026-01-10 16:23:42.166749",
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "social_security",
+  "social_security_on",
+  "employee_contribution",
+  "employer_contribution",
+  "employee_amt",
+  "employer_amt",
+  "employee_number",
+  "regional_code",
+  "applicable",
+  "amended_from"
+ ],
+ "fields": [
+  {
+   "fieldname": "social_security",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Social Security",
+   "read_only": 1
+  },
+  {
+   "fieldname": "social_security_on",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Social security On",
+   "options": "Gross\nBasic"
+  },
+  {
+   "fieldname": "employee_contribution",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee Contribution(%)"
+  },
+  {
+   "fieldname": "employer_contribution",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employer Contribution(%)"
+  },
+  {
+   "fieldname": "employee_amt",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee Amt"
+  },
+  {
+   "fieldname": "employer_amt",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employer Amt"
+  },
+  {
+   "fieldname": "employee_number",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Employee Number"
+  },
+  {
+   "fieldname": "regional_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Regional Code"
+  },
+  {
+   "fieldname": "applicable",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Applicable",
+   "options": "Yes\nNo"
+  },
+  {
+   "fieldname": "amended_from",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Amended From",
+   "no_copy": 1,
+   "options": "Benefits Item",
+   "print_hide": 1,
+   "read_only": 1,
+   "search_index": 1
+  }
+ ],
+ "grid_page_length": 10,
+ "index_web_pages_for_search": 1,
+ "istable": 1,
+ "links": [],
+ "modified": "2026-01-12 12:27:13.466707",
+ "modified_by": "Administrator",
+ "module": "Payroll",
+ "name": "Benefits Item",
+ "naming_rule": "Set by user",
+ "owner": "Administrator",
+ "permissions": [],
+ "row_format": "Dynamic",
+ "rows_threshold_for_grid_search": 20,
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "states": []
+}
